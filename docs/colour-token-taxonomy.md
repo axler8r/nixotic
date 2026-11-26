@@ -1014,6 +1014,7 @@ flag working changes not yet recorded.
 
 | Token Slug                 | Starship Module / Option                                               |
 | -------------------------- | ---------------------------------------------------------------------- |
+| `status.host`              | `hostname.style` (SSH sessions only)                                   |
 | `status.filetype`          | `env_var.NIXOTIC_NIX_SHELL.style`, `nix_shell.style`; language formats |
 | `fs.dir`                   | `directory.style`                                                      |
 | `status.filename_readonly` | `directory.read_only_style`                                            |
@@ -1025,6 +1026,10 @@ flag working changes not yet recorded.
 | `diff.changed`             | `git_status` `$renamed`                                                |
 | `status.diff_deleted`      | `git_status` `$deleted`                                                |
 | `status.window_activity`   | `jobs.style` (background job count)                                    |
+
+A local shell shows no identity. Over SSH the prompt leads with a host badge.
+Root needs no badge: `sudo -i` starts root's own bash login shell, whose
+default NixOS prompt is already red `[root@host:~]#`.
 
 > [!NOTE] One Colour for Environment Segments
 >

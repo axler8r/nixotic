@@ -8,7 +8,14 @@ palette = "solarized-light"
 scan_timeout = 100
 
 # General prompt format
-format = "󰅂${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$nim$directory$git_branch$git_status$jobs$status\n󰅁 "
+format = "󰅂$hostname${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$nim$directory$git_branch$git_status$jobs$status\n󰅁 "
+
+# Remote host, SSH sessions only — status.host
+[hostname]
+format = ' [ $ssh_symbol$hostname ]($style)'
+ssh_only = true
+ssh_symbol = "\U000F08C0 " # nf-md-ssh; escaped: raw glyphs were lost in an earlier migration
+style = "fg:base3 bg:green"
 
 # `nix shell` session (set by the nix wrapper in files/zsh/zshrc) — status.filetype
 [env_var.NIXOTIC_NIX_SHELL]
