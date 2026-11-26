@@ -3,6 +3,10 @@
 # leave no gap and the line has no trailing space.
 palette = "solarized-light"
 
+# Directory scan budget in ms (default 30). Right after heavy builds the scan
+# runs on cold caches and overruns 30ms, dropping segments with a warning.
+scan_timeout = 100
+
 # General prompt format
 format = "󰅂${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$nim$directory$git_branch$git_status$jobs$status\n󰅁 "
 
