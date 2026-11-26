@@ -991,7 +991,9 @@ implement as a follow-up.
 `home/starship.nix` reads the native TOML with `builtins.fromTOML`. The
 `solarized-light` palette uses the Solarized names and hex values from the
 Palette section, so `base1` here is Lightest Accent `93a1a1`, not a Base16 slot.
-Each module comment in the TOML names its token slug.
+Each module comment in the TOML names its token slug. Untracked files share
+`status.filename_modified` with other tools' modified-file indicators: both
+flag working changes not yet recorded.
 
 | Token Slug                 | Starship Module / Option                                                         |
 | -------------------------- | -------------------------------------------------------------------------------- |
@@ -1000,6 +1002,7 @@ Each module comment in the TOML names its token slug.
 | `status.filename_readonly` | `directory.read_only_style`                                                      |
 | `status.branch`            | `git_branch.style`                                                               |
 | `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                                       |
+| `status.filename_modified` | `git_status` `$untracked` (untracked file count)                                 |
 | `status.diff_added`        | `git_metrics.added_style`                                                        |
 | `status.diff_deleted`      | `git_metrics.deleted_style`                                                      |
 | `status.diag_error`        | `status.style` (exit and pipe status)                                            |
