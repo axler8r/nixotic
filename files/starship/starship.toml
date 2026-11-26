@@ -1,54 +1,56 @@
+# Colours follow docs/colour-token-taxonomy.md (Appendix L); each style names
+# its token slug.
 palette = "solarized-light"
 
 # General prompt format
 format = "󰅂 $nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$git_metrics $status\n󰅁 "
 
-# Nix shell (direnv + flake devShells)
+# Nix shell (direnv + flake devShells) — status.filetype
 [nix_shell]
 format = '([\[$symbol$name\]]($style) )'
 symbol = ""
-style = "cyan"
+style = "base00"
 impure_msg = "(impure)"
 pure_msg = "pure"
 
-# Language environments
+# Language environments — status.filetype
 [python]
-format = '[\(Python $version\)](blue) '
+format = '[\(Python $version\)](base00) '
 version_format = '${major}.${minor}.${patch}'
 detect_extensions = []
 
 [rust]
-format = '[\(Rust $version\)](orange) '
+format = '[\(Rust $version\)](base00) '
 
 [elixir]
-format = '[\(Elixir $version\)](magenta) '
+format = '[\(Elixir $version\)](base00) '
 
 [dotnet]
-format = '[\(.NET $version\)](cyan) '
+format = '[\(.NET $version\)](base00) '
 
 [java]
-format = '[\(Java $version\)](violet) '
+format = '[\(Java $version\)](base00) '
 
 [julia]
-format = '[\(Julia $version\)](red) '
+format = '[\(Julia $version\)](base00) '
 
-# Directory
+# Directory — fs.dir; read-only marker — status.filename_readonly
 [directory]
 format = '[$path]($style) '
 read_only = " "
-read_only_style = "red"
+read_only_style = "bold red"
 style = "blue bold"
 truncate_to_repo = false
 truncation_length = 3
 truncation_symbol = "…/"
 
-# Git branch
+# Git branch — status.branch
 [git_branch]
 format = '[$symbol$branch]($style) '
 style = "green"
-symbol = " "
+symbol = " "
 
-# Git status (ahead/behind)
+# Git ahead/behind/diverged — status.branch_sync
 [git_status]
 format = '[$ahead_behind]($style) '
 ahead = '⇡${count}'
@@ -56,7 +58,7 @@ behind = '⇣${count}'
 diverged = '⇕${ahead_count}/${behind_count}'
 style = "base1"
 
-# Git metrics (added/removed lines)
+# Git metrics — status.diff_added, status.diff_deleted
 [git_metrics]
 format = '([+$added]($added_style) )([-$deleted]($deleted_style))'
 added_style = "bold green"
@@ -67,7 +69,7 @@ disabled = false
 [fill]
 symbol = " "
 
-# Pipeline/exit status
+# Pipeline/exit status — status.diag_error
 [status]
 disabled = false
 format = '([\[‼ $status\]]($style))'
@@ -81,31 +83,30 @@ symbol = "‼"
 # Character prompt - static symbols to avoid conflict with zsh-vi-mode
 # Both hook into zle-keymap-select, causing FUNCNEST recursion
 # [character]
-# success_symbol = '[ ](bold green)'
-# error_symbol = '[ ](bold red)'
+# success_symbol = '[ ](bold green)'
+# error_symbol = '[ ](bold red)'
 # vimcmd_symbol = '[➜](bold green)'
 # vimcmd_visual_symbol = '[➜](bold green)'
 # vimcmd_replace_symbol = '[➜](bold green)'
 # vimcmd_replace_one_symbol = '[➜](bold green)'
 
-# Color palettes
-# Solarized Light (base16)
+# Palette — docs/colour-token-taxonomy.md, Solarized names
 [palettes.solarized-light]
-# Shades (base00-base07)
-base00 = "#fdf6e3" # Default Background (lightest)
-base01 = "#eee8d5" # Lighter Background (status bars)
-base02 = "#eee8d5" # Selection Background
-base03 = "#93a1a1" # Comments, Invisibles
-base04 = "#839496" # Dark Foreground (status bars)
-base05 = "#657b83" # Default Foreground
-base06 = "#586e75" # Light Foreground
-base07 = "#002b36" # Darkest (for contrast)
-# Accents (base08-base0F)
-red = "#dc322f" # base08 - Variables
-orange = "#cb4b16" # base09 - Constants
-yellow = "#b58900" # base0A - Classes
-green = "#859900" # base0B - Strings
-cyan = "#2aa198" # base0C - Support/Regex
-blue = "#268bd2" # base0D - Functions
-magenta = "#d33682" # base0E - Keywords
-violet = "#6c71c4" # alias for violet
+# Tonal colours
+base3 = "#fdf6e3"  # Light Background
+base2 = "#eee8d5"  # Light Background Contrast
+base1 = "#93a1a1"  # Lightest Accent
+base0 = "#839496"  # Light Accent
+base00 = "#657b83" # Dark Accent
+base01 = "#586e75" # Darkest Accent
+base02 = "#073642" # Dark Background Contrast
+base03 = "#002b36" # Dark Background
+# Chromatic colours
+red = "#dc322f"
+orange = "#cb4b16"
+yellow = "#b58900"
+green = "#859900"
+cyan = "#2aa198"
+blue = "#268bd2"
+violet = "#6c71c4"
+magenta = "#d33682"

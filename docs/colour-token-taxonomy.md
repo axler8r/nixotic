@@ -243,6 +243,7 @@ Applies to Neovim (mini.statusline, mini.tabline), Helix, tmux, yazi, and starsh
 | `status.filename_modified` | Modified file indicator                 | yellow `b58900`                  | —                                  | **Bold** |
 | `status.filename_readonly` | Read-only file indicator                | red `dc322f`                     | —                                  | **Bold** |
 | `status.branch`            | Git branch name                         | green `859900`                   | —                                  | Normal   |
+| `status.branch_sync`       | Commits ahead/behind/diverged upstream  | Lightest Accent (base1) `93a1a1` | —                                  | Normal   |
 | `status.diff_added`        | Git diff added count                    | green `859900`                   | —                                  | **Bold** |
 | `status.diff_deleted`      | Git diff deleted count                  | red `dc322f`                     | —                                  | **Bold** |
 | `status.diag_error`        | Diagnostic error count badge            | red `dc322f`                     | —                                  | **Bold** |
@@ -314,7 +315,7 @@ colours and editor syntax colours remain independent.
 | yazi      | `home/yazi.nix`                                     | `programs.yazi.theme` attrset — complete                                                                                    |
 | dircolors | `files/dircolors/dir_colors`                        | Native 256-colour database read by Home Manager — needs palette audit                                                       |
 | eza       | `home/eza.nix`                                      | `EZA_COLORS` env var — needs palette audit                                                                                  |
-| starship  | `files/starship/starship.toml`                      | Custom `solarized-light` palette imported into Home Manager — complete                                                      |
+| starship  | `files/starship/starship.toml`                      | Native TOML with a Solarized-named palette, imported into Home Manager via `fromTOML` — complete                            |
 | fzf       | `home/zsh.nix` (`programs.fzf`)                     | `FZF_DEFAULT_OPTS --color` — needs full build-out                                                                           |
 | tig       | `files/git/tigrc`                                   | `color` directives — sparse, needs expansion                                                                                |
 | btop      | —                                                   | Not installed (Tier 3 since 2026-11-15)                                                                                     |
@@ -985,12 +986,37 @@ implement as a follow-up.
 
 ---
 
-## Appendix L — Known Gaps and Follow-ups
+## Appendix L — starship (`files/starship/starship.toml`)
 
-| Item                                   | Status         | Notes                                                                                                                                                                                                                                  |
-| -------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| delta                                  | Not configured | Diffs currently paged via bat. Add `[delta]` to `home/git.nix` if delta is installed. Slug mappings: `diff.*` and `ui.*` apply directly.                                                                                               |
-| lazygit                                | Not present    | Not in config. No action needed.                                                                                                                                                                                                       |
-| btop custom theme                      | Not installed  | btop is Tier 3 since 2026-11-15; Appendix K stays as reference if it returns.                                                                                                                                                          |
-| VSCode Stylix                          | Disabled       | `stylix.targets.vscode.enable = false` intentional — Settings Sync manages it cross-platform. Install the standalone extension from `extensions/nixotic-solarized-light/`; Appendix C documents the TextMate scopes used in the theme. |
-| `solarized-base64` palette in starship | Dead code      | The `solarized-base64` palette in `home/starship.nix` is unused. Safe to remove.                                                                                                                                                       |
+`home/starship.nix` reads the native TOML with `builtins.fromTOML`. The
+`solarized-light` palette uses the Solarized names and hex values from the
+Palette section, so `base1` here is Lightest Accent `93a1a1`, not a Base16 slot.
+Each module comment in the TOML names its token slug.
+
+| Token Slug                 | Starship Module / Option                                                         |
+| -------------------------- | -------------------------------------------------------------------------------- |
+| `status.filetype`          | `nix_shell.style`; `python`, `rust`, `elixir`, `dotnet`, `java`, `julia` formats |
+| `fs.dir`                   | `directory.style`                                                                |
+| `status.filename_readonly` | `directory.read_only_style`                                                      |
+| `status.branch`            | `git_branch.style`                                                               |
+| `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                                       |
+| `status.diff_added`        | `git_metrics.added_style`                                                        |
+| `status.diff_deleted`      | `git_metrics.deleted_style`                                                      |
+| `status.diag_error`        | `status.style` (exit and pipe status)                                            |
+
+> [!NOTE] One Colour for Environment Segments
+>
+> The nix shell and language segments share `status.filetype`. Per-language
+> accents would borrow colours that already carry meaning: red reads as
+> `diag.error`, orange as `diag.warning`, violet as `code.interpolation`.
+
+---
+
+## Appendix M — Known Gaps and Follow-ups
+
+| Item              | Status         | Notes                                                                                                                                                                                                                                  |
+| ----------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| delta             | Not configured | Diffs currently paged via bat. Add `[delta]` to `home/git.nix` if delta is installed. Slug mappings: `diff.*` and `ui.*` apply directly.                                                                                               |
+| lazygit           | Not present    | Not in config. No action needed.                                                                                                                                                                                                       |
+| btop custom theme | Not installed  | btop is Tier 3 since 2026-11-15; Appendix K stays as reference if it returns.                                                                                                                                                          |
+| VSCode Stylix     | Disabled       | `stylix.targets.vscode.enable = false` intentional — Settings Sync manages it cross-platform. Install the standalone extension from `extensions/nixotic-solarized-light/`; Appendix C documents the TextMate scopes used in the theme. |
