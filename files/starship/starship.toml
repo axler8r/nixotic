@@ -4,7 +4,7 @@
 palette = "solarized-light"
 
 # General prompt format
-format = "󰅂${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$status\n󰅁 "
+format = "󰅂${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$nim$directory$git_branch$git_status$jobs$status\n󰅁 "
 
 # `nix shell` session (set by the nix wrapper in files/zsh/zshrc) — status.filetype
 [env_var.NIXOTIC_NIX_SHELL]
@@ -16,8 +16,6 @@ style = "base00"
 format = '( [\[$symbol$name\]]($style))'
 symbol = ""
 style = "base00"
-impure_msg = "(impure)"
-pure_msg = "pure"
 
 # Language environments — status.filetype
 [python]
@@ -40,6 +38,9 @@ format = ' [\(Java $version\)](base00)'
 [julia]
 format = ' [\(Julia $version\)](base00)'
 
+[nim]
+format = ' [\(Nim $version\)](base00)'
+
 # Directory — fs.dir; read-only marker — status.filename_readonly
 [directory]
 format = ' [$path]($style)([$read_only]($read_only_style))'
@@ -59,6 +60,7 @@ symbol = "\uf418 " # escaped: raw glyphs were lost in an earlier migration
 # Git status: every count is a file count; git_metrics (line counts) is not
 # used because it cannot count untracked files.
 #   ahead/behind/diverged — status.branch_sync
+#   stashed    𝞵 mu       — status.branch_sync
 #   conflicted 𝞿 phi      — status.diag_error
 #   staged     𝞻 sigma    — status.diff_added
 #   modified   𝞭 delta    — status.filename_modified
@@ -67,7 +69,7 @@ symbol = "\uf418 " # escaped: raw glyphs were lost in an earlier migration
 #   untracked  nf-fa-question — status.filename_modified
 # Symbols are escaped: raw glyphs were lost in an earlier migration.
 [git_status]
-format = '( [$ahead_behind]($style))( [$conflicted](bold red))( [$staged](bold green))( [$modified](bold yellow))( [$renamed](yellow))( [$deleted](bold red))( [$untracked](bold yellow))'
+format = '( [$ahead_behind]($style))( [$stashed]($style))( [$conflicted](bold red))( [$staged](bold green))( [$modified](bold yellow))( [$renamed](yellow))( [$deleted](bold red))( [$untracked](bold yellow))'
 ahead = '⇡${count}'
 behind = '⇣${count}'
 diverged = '⇕${ahead_count}/${behind_count}'
@@ -77,11 +79,15 @@ modified = "\U0001D7AD${count}"
 renamed = "\U0001D7BA${count}"
 deleted = "\U0001D7B7${count}"
 untracked = "\uF128${count}"
+stashed = "\U0001D7B5${count}"
 style = "base1"
 
-# Fill (for spacing/alignment)
-[fill]
-symbol = " "
+# Background jobs (suspended or running) — status.window_activity
+[jobs]
+format = ' [$symbol$number]($style)'
+symbol = "✦"
+number_threshold = 1
+style = "bold yellow"
 
 # Pipeline/exit status — status.diag_error
 [status]
@@ -92,7 +98,6 @@ pipestatus_format = '( [\[‼ $pipestatus\]]($style))'
 pipestatus_separator = " 󰅂 "
 pipestatus_segment_format = '$status'
 style = "bold red"
-symbol = "‼"
 
 # Character prompt - static symbols to avoid conflict with zsh-vi-mode
 # Both hook into zle-keymap-select, causing FUNCNEST recursion

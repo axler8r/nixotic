@@ -997,12 +997,14 @@ flag working changes not yet recorded.
 
 > [!NOTE] Git Counts Are File Counts
 >
-> Every `git_status` count is a number of files. `git_metrics` is not used: it
-> counts lines in tracked files only, so it cannot agree with the untracked
-> count. Symbols are TOML escapes so they survive editing:
+> Every `git_status` count is a number of files, except stashes, which count
+> stash entries. `git_metrics` is not used: it counts lines in tracked files
+> only, so it cannot agree with the untracked count. Symbols are TOML escapes
+> so they survive editing:
 >
 > | Count      | Symbol           | Code point |
 > | ---------- | ---------------- | ---------- |
+> | stashed    | mu               | `U+1D7B5`  |
 > | conflicted | phi              | `U+1D7BF`  |
 > | staged     | final sigma      | `U+1D7BB`  |
 > | modified   | delta            | `U+1D7AD`  |
@@ -1016,17 +1018,18 @@ flag working changes not yet recorded.
 | `fs.dir`                   | `directory.style`                                                      |
 | `status.filename_readonly` | `directory.read_only_style`                                            |
 | `status.branch`            | `git_branch.style`                                                     |
-| `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                             |
+| `status.branch_sync`       | `git_status.style` (ahead/behind/diverged, `$stashed`)                 |
 | `status.diag_error`        | `git_status` `$conflicted`; `status.style` (exit and pipe status)      |
 | `status.diff_added`        | `git_status` `$staged`                                                 |
 | `status.filename_modified` | `git_status` `$modified`, `$untracked`                                 |
 | `diff.changed`             | `git_status` `$renamed`                                                |
 | `status.diff_deleted`      | `git_status` `$deleted`                                                |
+| `status.window_activity`   | `jobs.style` (background job count)                                    |
 
 > [!NOTE] One Colour for Environment Segments
 >
 > The `nix shell` leader, the nix devShell segment and the language segments
-> (`python`, `rust`, `elixir`, `dotnet`, `java`, `julia`) share
+> (`python`, `rust`, `elixir`, `dotnet`, `java`, `julia`, `nim`) share
 > `status.filetype`. Per-language accents would borrow colours that already
 > carry meaning: red reads as `diag.error`, orange as `diag.warning`, violet as
 > `code.interpolation`.
