@@ -995,6 +995,21 @@ Each module comment in the TOML names its token slug. Untracked files share
 `status.filename_modified` with other tools' modified-file indicators: both
 flag working changes not yet recorded.
 
+> [!NOTE] Git Counts Are File Counts
+>
+> Every `git_status` count is a number of files. `git_metrics` is not used: it
+> counts lines in tracked files only, so it cannot agree with the untracked
+> count. Symbols are TOML escapes so they survive editing:
+>
+> | Count      | Symbol           | Code point |
+> | ---------- | ---------------- | ---------- |
+> | conflicted | phi              | `U+1D7BF`  |
+> | staged     | final sigma      | `U+1D7BB`  |
+> | modified   | delta            | `U+1D7AD`  |
+> | renamed    | rho              | `U+1D7BA`  |
+> | deleted    | xi               | `U+1D7B7`  |
+> | untracked  | `nf-fa-question` | `U+F128`   |
+
 | Token Slug                 | Starship Module / Option                                                         |
 | -------------------------- | -------------------------------------------------------------------------------- |
 | `status.filetype`          | `nix_shell.style`; `python`, `rust`, `elixir`, `dotnet`, `java`, `julia` formats |
@@ -1002,10 +1017,11 @@ flag working changes not yet recorded.
 | `status.filename_readonly` | `directory.read_only_style`                                                      |
 | `status.branch`            | `git_branch.style`                                                               |
 | `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                                       |
-| `status.filename_modified` | `git_status` `$untracked` (untracked file count)                                 |
-| `status.diff_added`        | `git_metrics.added_style`                                                        |
-| `status.diff_deleted`      | `git_metrics.deleted_style`                                                      |
-| `status.diag_error`        | `status.style` (exit and pipe status)                                            |
+| `status.diag_error`        | `git_status` `$conflicted`; `status.style` (exit and pipe status)                |
+| `status.diff_added`        | `git_status` `$staged`                                                           |
+| `status.filename_modified` | `git_status` `$modified`, `$untracked`                                           |
+| `diff.changed`             | `git_status` `$renamed`                                                          |
+| `status.diff_deleted`      | `git_status` `$deleted`                                                          |
 
 > [!NOTE] One Colour for Environment Segments
 >

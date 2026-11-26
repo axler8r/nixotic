@@ -4,7 +4,7 @@
 palette = "solarized-light"
 
 # General prompt format
-format = "󰅂$nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$git_metrics$status\n󰅁 "
+format = "󰅂$nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$status\n󰅁 "
 
 # Nix shell (direnv + flake devShells) — status.filetype
 [nix_shell]
@@ -51,21 +51,28 @@ format = ' [$symbol$branch]($style)'
 style = "green"
 symbol = "\uf418 " # escaped: raw glyphs were lost in an earlier migration
 
-# Git ahead/behind/diverged — status.branch_sync; untracked — status.filename_modified
+# Git status: every count is a file count; git_metrics (line counts) is not
+# used because it cannot count untracked files.
+#   ahead/behind/diverged — status.branch_sync
+#   conflicted 𝞿 phi      — status.diag_error
+#   staged     𝞻 sigma    — status.diff_added
+#   modified   𝞭 delta    — status.filename_modified
+#   renamed    𝞺 rho      — diff.changed
+#   deleted    𝞷 xi       — status.diff_deleted
+#   untracked  nf-fa-question — status.filename_modified
+# Symbols are escaped: raw glyphs were lost in an earlier migration.
 [git_status]
-format = '( [$ahead_behind]($style))( [$untracked](bold yellow))'
+format = '( [$ahead_behind]($style))( [$conflicted](bold red))( [$staged](bold green))( [$modified](bold yellow))( [$renamed](yellow))( [$deleted](bold red))( [$untracked](bold yellow))'
 ahead = '⇡${count}'
 behind = '⇣${count}'
 diverged = '⇕${ahead_count}/${behind_count}'
-untracked = '?${count}'
+conflicted = "\U0001D7BF${count}"
+staged = "\U0001D7BB${count}"
+modified = "\U0001D7AD${count}"
+renamed = "\U0001D7BA${count}"
+deleted = "\U0001D7B7${count}"
+untracked = "\uF128${count}"
 style = "base1"
-
-# Git metrics — status.diff_added, status.diff_deleted
-[git_metrics]
-format = '( [+$added]($added_style))( [-$deleted]($deleted_style))'
-added_style = "bold green"
-deleted_style = "bold red"
-disabled = false
 
 # Fill (for spacing/alignment)
 [fill]
