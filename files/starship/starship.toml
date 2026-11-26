@@ -4,7 +4,12 @@
 palette = "solarized-light"
 
 # General prompt format
-format = "󰅂$nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$status\n󰅁 "
+format = "󰅂${env_var.NIXOTIC_NIX_SHELL}$nix_shell$python$rust$elixir$dotnet$java$julia$directory$git_branch$git_status$status\n󰅁 "
+
+# `nix shell` session (set by the nix wrapper in files/zsh/zshrc) — status.filetype
+[env_var.NIXOTIC_NIX_SHELL]
+format = ' [\[${env_value}-shell\]]($style)'
+style = "base00"
 
 # Nix shell (direnv + flake devShells) — status.filetype
 [nix_shell]

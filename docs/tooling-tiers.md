@@ -79,6 +79,9 @@ nix run --inputs-from . nixpkgs#<tool> -- <args>
 nix shell --inputs-from . nixpkgs#<tool>
 ```
 
+In zsh, a `nix shell` session leads the prompt with `[<dir>-shell]`, where
+`<dir>` is the name of the directory it was started from.
+
 ## Rescue Kit
 
 Troubleshooting sometimes happens when the network or Nix itself is broken, and

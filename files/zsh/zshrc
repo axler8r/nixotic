@@ -42,5 +42,17 @@ path+=(${HOME}/.zsh/functions)   # User-defined executable scripts
 # Complex aliases with local variables and functions
 [[ -f ${HOME}/.zshalias ]] && source ${HOME}/.zshalias
 
+# ── Nix Shell Marker ──
+# `nix shell` only prepends PATH, so the prompt cannot detect it. Pass the
+# launch directory's name to the child shell; starship shows it as the
+# [<dir>-shell] leader (env_var.NIXOTIC_NIX_SHELL).
+nix() {
+    if [[ $1 == shell ]]; then
+        NIXOTIC_NIX_SHELL=${${PWD:t}:-root} command nix "$@"
+    else
+        command nix "$@"
+    fi
+}
+
 # ── Starship Prompt ──
 eval "$(starship init zsh)"

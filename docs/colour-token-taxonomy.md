@@ -1010,24 +1010,31 @@ flag working changes not yet recorded.
 > | deleted    | xi               | `U+1D7B7`  |
 > | untracked  | `nf-fa-question` | `U+F128`   |
 
-| Token Slug                 | Starship Module / Option                                                         |
-| -------------------------- | -------------------------------------------------------------------------------- |
-| `status.filetype`          | `nix_shell.style`; `python`, `rust`, `elixir`, `dotnet`, `java`, `julia` formats |
-| `fs.dir`                   | `directory.style`                                                                |
-| `status.filename_readonly` | `directory.read_only_style`                                                      |
-| `status.branch`            | `git_branch.style`                                                               |
-| `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                                       |
-| `status.diag_error`        | `git_status` `$conflicted`; `status.style` (exit and pipe status)                |
-| `status.diff_added`        | `git_status` `$staged`                                                           |
-| `status.filename_modified` | `git_status` `$modified`, `$untracked`                                           |
-| `diff.changed`             | `git_status` `$renamed`                                                          |
-| `status.diff_deleted`      | `git_status` `$deleted`                                                          |
+| Token Slug                 | Starship Module / Option                                               |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `status.filetype`          | `env_var.NIXOTIC_NIX_SHELL.style`, `nix_shell.style`; language formats |
+| `fs.dir`                   | `directory.style`                                                      |
+| `status.filename_readonly` | `directory.read_only_style`                                            |
+| `status.branch`            | `git_branch.style`                                                     |
+| `status.branch_sync`       | `git_status.style` (ahead/behind/diverged)                             |
+| `status.diag_error`        | `git_status` `$conflicted`; `status.style` (exit and pipe status)      |
+| `status.diff_added`        | `git_status` `$staged`                                                 |
+| `status.filename_modified` | `git_status` `$modified`, `$untracked`                                 |
+| `diff.changed`             | `git_status` `$renamed`                                                |
+| `status.diff_deleted`      | `git_status` `$deleted`                                                |
 
 > [!NOTE] One Colour for Environment Segments
 >
-> The nix shell and language segments share `status.filetype`. Per-language
-> accents would borrow colours that already carry meaning: red reads as
-> `diag.error`, orange as `diag.warning`, violet as `code.interpolation`.
+> The `nix shell` leader, the nix devShell segment and the language segments
+> (`python`, `rust`, `elixir`, `dotnet`, `java`, `julia`) share
+> `status.filetype`. Per-language accents would borrow colours that already
+> carry meaning: red reads as `diag.error`, orange as `diag.warning`, violet as
+> `code.interpolation`.
+>
+> `nix shell` only prepends `PATH`, so starship cannot detect it. The `nix`
+> wrapper in `files/zsh/zshrc` sets `NIXOTIC_NIX_SHELL` to the launch
+> directory's name (`root` for `/`) for `nix shell` only; the prompt then leads
+> with `[<dir>-shell]`.
 
 ---
 
