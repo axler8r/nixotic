@@ -20,6 +20,7 @@
     bat.enable = false;
     yazi.enable = false;
     tmux.enable = false;
+    zed.enable = false;
 
     # rofi is not used; the target sets the renamed programs.rofi.font
     rofi.enable = false;

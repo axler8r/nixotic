@@ -20,6 +20,7 @@
     ./stylix.nix
     ./vscode.nix
     ./yazi.nix
+    ./zed.nix
   ];
 
   home.packages = with pkgs; [
