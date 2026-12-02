@@ -39,7 +39,7 @@ Tools a daily workflow step touches. They are declared in `home/*.nix`,
 
 - Terminal: kitty, zsh, tmux
 - Version control and build: git, make
-- Editors: Helix, NeoVim, VS Code
+- Editors: Helix, NeoVim, VS Code, Zed
 - Agents: Claude Code, Codex, GitHub Copilot CLI
 - Containers: Docker
 - Desktop: a trimmed GNOME, Brave, Proton Mail
