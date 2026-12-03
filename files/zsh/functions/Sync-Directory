@@ -1,0 +1,121 @@
+#! /usr/bin/env zsh
+
+# Sync-Directory: One-way mirror of a source directory onto a destination
+
+source "${0:h}/../lib/output.zsh"
+source "${0:h}/../lib/validation.zsh"
+
+# Options/Arguments ---------------------------------------------------------
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+    cat << EOF
+Usage: ${0:t} [opts] <source> <destination>
+
+Description:
+    Make <destination> look like <source> (one-way). Files are compared by
+    size only, copied whole and written in place; extraneous files in
+    <destination> are deleted. A same-size file with different content is
+    NOT updated.
+
+Options:
+    -h, --help           Show this help message
+    -n, --dry-run        Show what would change without changing anything
+    -x, --exclude PAT    Skip files/directories matching PAT (repeatable).
+                         Uses rsync pattern syntax: 'node_modules' matches at
+                         any depth, '/build' only at the top of <source>.
+                         Excluded paths already in <destination> are left alone.
+
+Ignore file:
+    If <source>/.syncignore exists it is read as well (optional). One pattern
+    per line, same syntax as --exclude; blank lines and lines starting with
+    '#' or ';' are ignored. The file is itself synced unless it lists itself.
+
+Arguments:
+    source               Directory to copy from (never modified)
+    destination          Directory to make identical to source
+
+Examples:
+    ${0:t} ~/photos /mnt/backup/photos
+    ${0:t} --dry-run ~/photos /mnt/backup/photos
+    ${0:t} -x .git -x node_modules -x '*.tmp' ~/code /mnt/backup/code
+EOF
+    return 0
+fi
+
+local _dry_run=0
+local -a _excludes=()
+local _src="" _dst=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -n|--dry-run)   _dry_run=1  ;;
+        -x|--exclude)   [[ -n "$2" ]] || { __ax_error "$1 requires a pattern"; return 1 }
+                        _excludes+=("$2"); shift ;;
+        --exclude=*)    [[ -n "${1#*=}" ]] || { __ax_error "--exclude requires a pattern"; return 1 }
+                        _excludes+=("${1#*=}") ;;
+        --)             shift; break ;;
+        -*)             __ax_error "Unknown option: $1"; return 1 ;;
+        *)              if [[ -z "$_src" ]]; then _src=$1
+                        elif [[ -z "$_dst" ]]; then _dst=$1
+                        else __ax_error "Too many arguments"; return 1
+                        fi ;;
+    esac
+    shift
+done
+# Anything left after `--` is positional
+for _arg in "$@"; do
+    if [[ -z "$_src" ]]; then _src=$_arg
+    elif [[ -z "$_dst" ]]; then _dst=$_arg
+    else __ax_error "Too many arguments"; return 1
+    fi
+done
+
+
+# Main -------------------------------------------------------------------------
+__ax_require_arg "${_src}" "source directory" || return 1
+__ax_require_arg "${_dst}" "destination directory" || return 1
+__ax_check_deps rsync || return 2
+__ax_require_dir "${_src}" || return 1
+
+# Resolve to absolute, symlink-free paths so the safety check below is reliable
+_src=${_src:A}
+_dst=${_dst:A}
+
+# --delete on overlapping trees destroys data: refuse equal or nested paths
+if [[ "${_src}/" == "${_dst}/"* || "${_dst}/" == "${_src}/"* ]]; then
+    __ax_error "Source and destination must not be the same or nested: ${_src} <-> ${_dst}"
+    return 1
+fi
+
+
+# Driver -----------------------------------------------------------------------
+function sync_directory() {
+    local -a _opts=(
+        --archive
+        --delete
+        --size-only
+        --whole-file
+        --inplace
+    )
+    (( _dry_run )) && _opts+=(--dry-run --itemize-changes)
+
+    # Optional <source>/.syncignore: one rsync pattern per line, '#' and ';'
+    # start comments, blank lines are ignored
+    local _ignore_file="${1}/.syncignore"
+    if [[ -e "${_ignore_file}" ]]; then
+        [[ -f "${_ignore_file}" && -r "${_ignore_file}" ]] || {
+            __ax_error "Cannot read ${_ignore_file}"
+            return 1
+        }
+        _opts+=("--exclude-from=${_ignore_file}")
+    fi
+
+    local _pattern
+    for _pattern in "${_excludes[@]}"; do
+        _opts+=("--exclude=${_pattern}")
+    done
+
+    # Trailing slashes: sync the *contents* of source into destination
+    rsync "${_opts[@]}" -- "${1}/" "${2}/"
+}
+
+
+sync_directory "${_src}" "${_dst}"
