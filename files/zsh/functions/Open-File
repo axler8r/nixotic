@@ -28,10 +28,11 @@ local _path="${1:-.}"
 __ax_require_dir "$_path" || return 1
 
 local _selection
+local -a _fd_cmd=(fd --type f --hidden --exclude .git)
 if [[ -x "$(command -v fzf-tmux)" ]]; then
-    _selection=$(cd "$_path" && fzf-tmux --height 40% --reverse --preview "bat --color=always {}" -m)
+    _selection=$(cd "$_path" && "${_fd_cmd[@]}" | fzf-tmux --height 40% --reverse --preview "bat --color=always {}" -m)
 else
-    _selection=$(cd "$_path" && fzf -m)
+    _selection=$(cd "$_path" && "${_fd_cmd[@]}" | fzf -m)
 fi
 
 [[ -n "$_selection" ]] || return 0
