@@ -38,7 +38,7 @@ nixpkgs.lib.nixosSystem {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.backupCommand = "backup-$(date +%Y%m%d%H%M%S)";
-      home-manager.extraSpecialArgs = { inherit self; };
+      home-manager.extraSpecialArgs = { inherit self inputs; };
       home-manager.users.axl = import home;
     }
   ]
