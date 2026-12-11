@@ -9,7 +9,6 @@
   # GNOME Shell extensions and utilities
   home.packages = with pkgs; [
     brave
-    gnome-terminal
     ungoogled-chromium
     meld
     obsidian
@@ -207,11 +206,6 @@
       # Remap IBus unicode hotkey to Ctrl+Alt+U (frees Ctrl+Shift+U for Kitty)
       "org/freedesktop/ibus/panel/emoji" = {
         unicode-hotkey = [ "<Control><Alt>u" ];
-      };
-
-      # GNOME Terminal - use Stylix theme colors
-      "org/gnome/terminal/legacy" = {
-        theme-variant = "system";
       };
 
       # Custom keybindings

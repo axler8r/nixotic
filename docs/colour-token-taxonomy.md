@@ -306,6 +306,7 @@ colours and editor syntax colours remain independent.
 | --------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Stylix    | `files/stylix/solarized-light-nixotic.yaml`         | Base16 scheme for desktop chrome only, read by `stylix.nix` as a source path (no import-from-derivation)                    |
 | Kitty     | `home/kitty.nix`                                    | Manual ANSI palette — complete, no changes needed                                                                           |
+| Ptyxis    | `home/ptyxis.nix`                                   | Manual `.palette` file in `$XDG_DATA_HOME`, selected by a fixed-UUID dconf profile — same ANSI mapping as Kitty             |
 | Zsh       | `home/zsh.nix`                                      | `ZSH_HIGHLIGHT_STYLES` map — needs string/interpolation fix                                                                 |
 | Helix     | `home/helix.nix`                                    | `nixotic_solarized_light.toml` — needs markup/data/UI gaps                                                                  |
 | bat       | `home/bat.nix`                                      | `NixoticSolarizedLight` `.tmTheme` — needs markup/data gaps                                                                 |

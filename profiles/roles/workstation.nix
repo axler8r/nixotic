@@ -59,7 +59,7 @@
     gnome-characters
     gnome-clocks
     gnome-connections # remote desktop client
-    gnome-console # replaced by gnome-terminal
+    gnome-console # replaced by ptyxis
     gnome-contacts
     gnome-disk-utility # disks
     gnome-font-viewer

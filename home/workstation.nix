@@ -16,6 +16,7 @@
     ./kitty.nix
     ./neovim.nix
     ./nh.nix
+    ./ptyxis.nix
     ./ripgrep.nix
     ./stylix.nix
     ./vscode.nix
