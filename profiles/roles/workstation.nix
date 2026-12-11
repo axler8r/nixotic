@@ -75,6 +75,12 @@
     snapshot # camera
     yelp # help viewer
   ];
+
+  # The session bus only searches system service directories, not
+  # /etc/profiles/per-user. Ptyxis is DBusActivatable, so without this GNOME's
+  # launcher fails with "The name is not activatable" and nothing opens.
+  services.dbus.packages = with pkgs; [ ptyxis ];
+
   environment.systemPackages = with pkgs; [
     cryptsetup # LUKS encryption for ax vault
   ];
