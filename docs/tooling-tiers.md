@@ -20,8 +20,8 @@ The daily workflow decides what is installed:
 
 1. Open kitty; `tmux` new or attach.
 2. `git clone`; `git branch` or `git worktree`.
-3. Work in Claude Code, Codex, GitHub Copilot CLI, or VS Code with a Dev
-   Container.
+3. Work in Claude Code, Codex, GitHub Copilot CLI, OpenCode, or VS Code with a
+   Dev Container.
 4. `make format && make lint && make check && make build`.
 5. Troubleshoot with the right tools when needed.
 6. `git commit`; merge.
@@ -40,7 +40,7 @@ Tools a daily workflow step touches. They are declared in `home/*.nix`,
 - Terminal: kitty, zsh, tmux
 - Version control and build: git, make
 - Editors: Helix, NeoVim, VS Code, Zed
-- Agents: Claude Code, Codex, GitHub Copilot CLI, Delta, Entire
+- Agents: Claude Code, Codex, GitHub Copilot CLI, OpenCode, Delta, Entire
 - Containers: Docker
 - Desktop: a trimmed GNOME, Brave, Proton Mail
 - The [rescue kit](#rescue-kit)

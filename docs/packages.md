@@ -102,6 +102,7 @@ Examples:
 - Version control: `programs.git` → `home/git.nix`
 - Editor: `programs.helix` → `home/helix.nix`
 - Editor: `programs.neovim` → `home/neovim.nix`
+- Agent: `programs.opencode` → `home/opencode.nix`
 - Prompt: `programs.starship` → `home/starship.nix`
 - File browser: `programs.yazi` → `home/yazi.nix`
 

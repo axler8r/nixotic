@@ -17,6 +17,7 @@
     ./kitty.nix
     ./neovim.nix
     ./nh.nix
+    ./opencode.nix
     ./ptyxis.nix
     ./ripgrep.nix
     ./stylix.nix
