@@ -31,6 +31,9 @@
     codex
     github-copilot-cli
 
+    # Captures agent sessions alongside git commits
+    entire
+
     # Runtime tools for ax (attr, output, docker/git commands)
     attr
     gum

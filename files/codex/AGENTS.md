@@ -72,8 +72,8 @@ NixOS, and tools are not necessarily installed globally. Tools sit in one of
 three tiers:
 
 1. **Installed** — the daily workflow spine (kitty, zsh, tmux, git, make, Helix,
-   NeoVim, Claude Code, Codex, GitHub Copilot CLI, VS Code, Docker, Brave,
-   Proton Mail, GNOME) plus a rescue kit (`htop`, `lsof`, `curl`, `file`).
+   NeoVim, Claude Code, Codex, GitHub Copilot CLI, Entire, VS Code, Docker,
+   Brave, Proton Mail, GNOME) plus a rescue kit (`htop`, `lsof`, `curl`, `file`).
    Servers: zsh, tmux, git, make, Helix, rescue kit.
 2. **Project-owned** — formatters, linters, language servers, toolchains: the
    project's flake (`formatter`, `checks`, devShell via `direnv`) or its Dev
