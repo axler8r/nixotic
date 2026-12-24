@@ -65,15 +65,15 @@ alias tree=' tree --dirsfirst '
 [[ -x $(command -v nvidia-settings) ]] && alias lscuda=' nvidia-settings -q CUDACores -t '
 
 
-alias -s {cs{proj},erl,ex{s},htm{l},java,json{c,l},{j,t}s,lock,md{x},nix,py,rs,scala,sh,txt,typ,xml,yam{l}}=hx
-alias -s {epub,p{df,s}=papers
+alias -s {cs{proj},erl,ex{s},htm{l},java,json{c,l},{j,t}s,lock,md{x},ni{m,mble,x},py,rs,scala,sh,txt,typ,xml,yam{l}}=hx
+alias -s {epub,p{df,s}}=papers
 
 
-alias -g B="| bat --paging=auto - "
-alias -g C="| wc --lines - "
-alias -g G="| grep "
-alias -g H="| hx - "
-alias -g L="| less --line-numbers "
-alias -g R="| rg "
-alias -g S="| sed --expression "
-alias -g V="| nvim - "
+alias -g B='| bat --paging=auto - '
+alias -g C='| wc --lines - '
+alias -g G='| grep '
+alias -g H='| hx - '
+alias -g L='| less --line-numbers '
+alias -g R='| rg '
+alias -g S='| sed --expression '
+alias -g V='| nvim - '
