@@ -9,6 +9,8 @@ alias stack=' dirs -v '
 
 # Utilities
 alias df=' df --human-readable --exclude-type=squashfs --exclude-type=tmpfs --exclude-type=devtmpfs --print-type '
+alias mark=' print ${(l:COLUMNS::─:)} '
+alias mv='mv -v '
 alias now=" date +'%Y-%m-%d %H:%M:%S' "
 
 # Git workflow
