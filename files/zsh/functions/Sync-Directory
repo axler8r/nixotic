@@ -23,6 +23,13 @@ Options:
                          Uses rsync pattern syntax: 'node_modules' matches at
                          any depth, '/build' only at the top of <source>.
                          Excluded paths already in <destination> are left alone.
+    -v, --verbose        Show what is copied/deleted. Repeat for more detail
+                         (up to 3; no flag is the same as one):
+                           -v     file names and a summary
+                           -vv    adds a change code per file (new, size, delete)
+                           -vvv   adds every unchanged file (code ".f")
+    -q, --quiet          Silence rsync's output (errors are still shown).
+                         --dry-run still prints its list.
 
 Ignore file:
     If <source>/.syncignore exists it is read as well (optional). One pattern
@@ -36,17 +43,22 @@ Arguments:
 Examples:
     ${0:t} ~/photos /mnt/backup/photos
     ${0:t} --dry-run ~/photos /mnt/backup/photos
+    ${0:t} -vv ~/photos /mnt/backup/photos
     ${0:t} -x .git -x node_modules -x '*.tmp' ~/code /mnt/backup/code
 EOF
     return 0
 fi
 
 local _dry_run=0
+local -i _verbose=0 _quiet=0
 local -a _excludes=()
 local _src="" _dst=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         -n|--dry-run)   _dry_run=1  ;;
+        -v|-vv|-vvv)    (( _verbose += ${#1} - 1 )) ;;
+        --verbose)      (( _verbose += 1 )) ;;
+        -q|--quiet)     _quiet=1    ;;
         -x|--exclude)   [[ -n "$2" ]] || { __ax_error "$1 requires a pattern"; return 1 }
                         _excludes+=("$2"); shift ;;
         --exclude=*)    [[ -n "${1#*=}" ]] || { __ax_error "--exclude requires a pattern"; return 1 }
@@ -68,6 +80,13 @@ for _arg in "$@"; do
     fi
 done
 
+# Verbosity: 0 = quiet (wins over --verbose), otherwise 1 (default) to 3
+if (( _quiet )); then
+    _verbose=0
+else
+    (( _verbose < 1 )) && _verbose=1
+    (( _verbose > 3 )) && _verbose=3
+fi
 
 # Main -------------------------------------------------------------------------
 __ax_require_arg "${_src}" "source directory" || return 1
@@ -95,6 +114,12 @@ function sync_directory() {
         --whole-file
         --inplace
     )
+    # Detail per level: 1 names; 2 adds change codes; 3 adds skipped files
+    case $_verbose in
+        1) _opts+=(-v) ;;
+        2) _opts+=(-v --itemize-changes) ;;
+        3) _opts+=(-vv --itemize-changes) ;;
+    esac
     (( _dry_run )) && _opts+=(--dry-run --itemize-changes)
 
     # Optional <source>/.syncignore: one rsync pattern per line, '#' and ';'
@@ -114,7 +139,13 @@ function sync_directory() {
     done
 
     # Trailing slashes: sync the *contents* of source into destination
-    rsync "${_opts[@]}" -- "${1}/" "${2}/"
+    # Quiet drops rsync's stdout only; stderr and the exit status are kept.
+    # A dry run is pointless without its list, so it ignores --quiet.
+    if (( _verbose == 0 && ! _dry_run )); then
+        rsync "${_opts[@]}" -- "${1}/" "${2}/" > /dev/null
+    else
+        rsync "${_opts[@]}" -- "${1}/" "${2}/"
+    fi
 }
 
 

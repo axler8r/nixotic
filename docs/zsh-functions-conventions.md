@@ -129,6 +129,10 @@ source "${0:h}/../lib/validation.zsh"
 | `__ax_verbose` | Blue debug message (if `_verbose_flag` set) |
 | `__ax_confirm` | Interactive y/N prompt                      |
 
+Functions that need more than on/off detail count repeated `-v`/`--verbose`
+flags into an integer `_verbose` instead of using `_verbose_flag`: `-q`/`--quiet`
+sets it to 0, no flag means 1, and it is capped at 3 (see `Sync-Directory`).
+
 ### Validation Helpers (lib/validation.zsh)
 
 | Helper                   | Purpose                    |
