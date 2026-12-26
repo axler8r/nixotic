@@ -32,9 +32,6 @@
       # LSP
       nvim-lspconfig
 
-      # Formatting
-      conform-nvim
-
       # Linting
       {
         plugin = nvim-lint;
@@ -59,13 +56,9 @@
 
       # Markdown
       markdownlint-cli2
-      prettier
 
       # Python
       ruff
-
-      # C#
-      csharpier
     ];
   };
 }

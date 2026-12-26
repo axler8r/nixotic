@@ -101,18 +101,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-require('conform').setup {
-  formatters_by_ft = {
-    markdown = { 'prettier' },
-    python   = { 'ruff_format' },
-    cs       = { 'csharpier' },
-  },
-  format_on_save = {
-    timeout_ms = 500,
-    lsp_format = 'fallback',
-  },
-}
-
 require('lint').linters_by_ft = {
   markdown = { 'markdownlint' },
   python   = { 'ruff' },

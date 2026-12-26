@@ -108,10 +108,11 @@
 
       editor = {
         auto-pairs = true;
-        auto-save = true;
+        auto-format = false; # Built in as on for many languages (docs/doctrine.md)
         bufferline = "multiple"; # Show tabs when multiple buffers open
         color-modes = true;
         cursorline = true;
+        insert-final-newline = false; # Built in as on
         line-number = "relative";
         rulers = [
           70
@@ -223,50 +224,8 @@
     languages = {
       language = [
         {
-          name = "c-sharp";
-          auto-format = true;
-        }
-        {
-          name = "elixir";
-          auto-format = true;
-        }
-        {
-          name = "java";
-          auto-format = true;
-        }
-        {
-          name = "julia";
-          auto-format = true;
-        }
-        {
           name = "markdown";
-          auto-format = true;
           soft-wrap.enable = true;
-        }
-        {
-          # nimlangserver and nph come from the repository devShell.
-          name = "nim";
-          auto-format = true;
-          formatter = {
-            command = "nph";
-            args = [ "-" ];
-          };
-        }
-        {
-          name = "nix";
-          auto-format = true;
-        }
-        {
-          name = "python";
-          auto-format = true;
-        }
-        {
-          name = "rust";
-          auto-format = true;
-        }
-        {
-          name = "toml";
-          auto-format = true;
         }
       ];
     };

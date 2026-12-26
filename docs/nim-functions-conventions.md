@@ -271,9 +271,9 @@ dependency triggers benign `UnusedImport` warnings for entry-point-only imports.
 ## Local development
 
 `devShells.${system}.default` provides `nim`, its runtime deps, and the editor
-tools `nimlangserver` (which needs `nimble`) and `nph`; `.envrc` (`use flake`) activates it via direnv.
-Helix starts `nimlangserver` and formats with `nph` on save when launched from a
-shell inside the repository. `make format` runs the same `nph` over the tree.
+tool `nimlangserver` (which needs `nimble`); `.envrc` (`use flake`) activates it via direnv.
+Helix starts `nimlangserver` when launched from a shell inside the repository.
+Editors do not format; `make format` runs `nph` over the tree.
 Neither is required for the build — `nix build .#ax` and `nix flake check`
 provide their own build/test environments. Run them only with user approval.
 

@@ -10,6 +10,7 @@ vim.opt.colorcolumn = '70,80,110'
 vim.opt.cmdheight = 2
 vim.opt.cursorline = true
 vim.opt.expandtab = true
+vim.opt.fixendofline = false  -- Never add a final newline on save
 vim.opt.foldenable = false  -- Don't fold by default
 vim.opt.incsearch = true
 vim.opt.laststatus = 2
@@ -215,12 +216,6 @@ apply_role_hl()
 vim.api.nvim_create_autocmd('ColorScheme', {
   pattern = '*',
   callback = apply_role_hl,
-})
-
--- Strip trailing whitespace on save
-vim.api.nvim_create_autocmd('BufWritePre', {
-  pattern = '*',
-  command = [[%s/\s\+$//e]],
 })
 
 -- Filetypes

@@ -59,8 +59,8 @@ lockfile, and leave when you leave it:
 - or the repository's Dev Container.
 
 Keep the devShell to what the shell and the editor need. Editor tooling such as
-`nimlangserver` and `nph` belongs there, because Helix only finds it on the
-PATH direnv provides. Formatters and linters that `make` runs belong in flake
+`nimlangserver` belongs there, because Helix only finds it on the PATH direnv
+provides. Formatters and linters that `make` runs belong in flake
 outputs, not the devShell.
 
 ### 3. Just in Time
