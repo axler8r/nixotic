@@ -98,6 +98,13 @@ three tiers:
 - Source of truth: `docs/tooling-tiers.md` in the nixotic repository
   (`~/.nixotic` where present).
 
+## Doctrine
+
+- **Just Enough OS** — the host carries the workflow spine and the rescue kit; everything else comes from the project.
+- **No Magic** — nothing changes files, history or remotes unless it was invoked. Never add Git hooks, format-on-save or timers unless asked.
+- **Explicit over Implicit** — a project's `Makefile` is its service API. Use its targets (see `make help`) instead of calling the underlying tools. If a target is missing, say so; do not work around it.
+- Source of truth: `docs/doctrine.md` in the nixotic repository (`~/.nixotic` where present).
+
 ## Communication Style
 
 - Be concise, direct, and practical.

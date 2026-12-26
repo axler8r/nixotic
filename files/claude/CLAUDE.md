@@ -31,6 +31,13 @@ Tools sit in one of three tiers:
 - If you fetch the same tool just in time 3 or more times in one session, say so once at the end of the task as a promotion candidate. Make no other unprompted tooling or workflow-habit suggestions; task follow-ups and residual risk are still reported.
 - Source of truth: `docs/tooling-tiers.md` in the nixotic repository (`~/.nixotic` where present).
 
+## Doctrine
+
+- **Just Enough OS** — the host carries the workflow spine and the rescue kit; everything else comes from the project.
+- **No Magic** — nothing changes files, history or remotes unless it was invoked. Never add Git hooks, format-on-save or timers unless asked.
+- **Explicit over Implicit** — a project's `Makefile` is its service API. Use its targets (see `make help`) instead of calling the underlying tools. If a target is missing, say so; do not work around it.
+- Source of truth: `docs/doctrine.md` in the nixotic repository (`~/.nixotic` where present).
+
 ## Workflow
 
 - Repo-local `.scratchpad/` is shared, gitignored scratch space for AI tools

@@ -2,7 +2,8 @@
 
 Whether a tool is installed at all, and how it reaches the PATH when it is not.
 [packages.md](packages.md) decides _where_ an installed package is declared;
-this document decides _whether_ it is installed.
+this document decides _whether_ it is installed. It applies the Just Enough OS
+rule of the [doctrine](doctrine.md).
 
 Years of Ubuntu LTS rebuilds never produced the same environment twice: tools
 were forgotten, workflows drifted, and time went into fiddling. Nix makes the

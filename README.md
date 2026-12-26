@@ -45,7 +45,9 @@ referenced or imported by the corresponding module. The `ax` CLI, the Nim
 toolbelt this flake builds and installs, lives in `ax/`; see
 [docs/ax-cli-design.md](docs/ax-cli-design.md).
 
-See [docs/tooling-tiers.md](docs/tooling-tiers.md) for whether a tool is
+See [docs/doctrine.md](docs/doctrine.md) for the rules this configuration
+follows and their documented exceptions,
+[docs/tooling-tiers.md](docs/tooling-tiers.md) for whether a tool is
 installed or fetched just in time,
 [docs/packages.md](docs/packages.md#configuration-ownership) for ownership
 rules, and [docs/validation.md](docs/validation.md#native-configuration-checks)

@@ -26,6 +26,7 @@ If touching theming, read `docs/colour-token-taxonomy.md` first and treat it as 
 
 ## Code Standards
 
+- Follow `docs/doctrine.md`: Just Enough OS, No Magic, Explicit over Implicit. New implicit behaviour needs an entry in its exception register, approved by the user first.
 - ZSH functions use PowerShell approved verbs.
 - ZSH functions use PascalCase Verb-Noun naming (see `docs/zsh-functions-conventions.md`, repo-relative source of truth).
 - Use `command -v` not `which` for command detection.

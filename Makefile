@@ -81,6 +81,6 @@ update: ## Update flake inputs and commit flake.lock (all, or INPUT=<name>)
 	if [[ -z "$$msg" ]]; then echo "flake.lock changed outside top-level inputs; commit by hand" >&2; exit 1; fi; \
 	print -r -- "$$msg" | git commit --only flake.lock -F -
 
-lock-message:
+lock-message: ## Print the commit message for a lock change (usage: make lock-message OLD=<lock> NEW=<lock>)
 	@test -n "$(OLD)" -a -n "$(NEW)" || (echo "OLD or NEW is not set — usage: make lock-message OLD=<lock> NEW=<lock>" >&2 && exit 1)
 	@jq -rn --slurpfile old "$(OLD)" --slurpfile new "$(NEW)" -f scripts/lock_commit_message.jq
