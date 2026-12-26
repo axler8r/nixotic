@@ -25,6 +25,11 @@ vim.opt.scrolloff = 13
 vim.opt.termguicolors = true
 vim.opt.showtabline = 2
 
+-- .editorconfig may set indentation, but never rewrite a file on save
+local editorconfig = require('editorconfig').properties
+editorconfig.trim_trailing_whitespace = function() end
+editorconfig.insert_final_newline = function() end
+
 -- Colorscheme
 vim.opt.background = 'light'
 vim.cmd('colorscheme solarized8')

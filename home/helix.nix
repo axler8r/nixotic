@@ -112,6 +112,7 @@
         bufferline = "multiple"; # Show tabs when multiple buffers open
         color-modes = true;
         cursorline = true;
+        editor-config = false; # .editorconfig can turn rewriting on save back on
         insert-final-newline = false; # Built in as on
         line-number = "relative";
         rulers = [
