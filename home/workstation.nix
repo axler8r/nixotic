@@ -48,10 +48,6 @@
     # Media
     ffmpeg # also ax media video convert
     mpv
-
-    # Documents
-    meowpdf
-    typst
   ];
 
   home.sessionVariables = {
