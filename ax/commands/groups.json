@@ -22,6 +22,5 @@
   "sys": "system reports",
   "media": "media transformations",
   "media video": "video files",
-  "claude": "Claude project scaffolding",
   "script": "executable script scaffolding"
 }
