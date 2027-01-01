@@ -78,7 +78,7 @@ Examples in `home/base.nix`:
 
 Examples in `home/workstation.nix`:
 
-- AI coding assistants: `claude-code`, `codex`, `entire`
+- AI coding assistants: `claude-code`, `entire`
 - CLI tools: `tree`, `tokei`
 
 Occasional tools are fetched just in time rather than declared; see

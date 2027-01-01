@@ -5,7 +5,6 @@
     ./atuin.nix
     ./bat.nix
     ./claude.nix
-    ./codex.nix
     ./eza.nix
     ./fd.nix
     ./gh.nix
@@ -28,7 +27,6 @@
   home.packages = with pkgs; [
     # AI coding assistants
     claude-code
-    codex
 
     # Captures agent sessions alongside git commits
     entire
