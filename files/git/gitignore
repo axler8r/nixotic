@@ -13,10 +13,6 @@
 .idea/
 .vscode/
 
-# AI
-.claude/settings.local.json
-.claude/todos.json
-
 # OS
 .DS_Store
 Thumbs.db

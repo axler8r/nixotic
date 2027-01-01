@@ -44,5 +44,4 @@ remove the behaviour and its row together.
 
 ## Source of Truth
 
-This document is the source of truth for the doctrine. The deployed summary in
-`files/claude/CLAUDE.md` follows it; when they disagree, update the summary.
+This document is the source of truth for the doctrine.

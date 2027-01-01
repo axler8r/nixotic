@@ -295,9 +295,9 @@ flowchart TD
     Desktop["home/workstation.nix"]
     HomeBase["home/base.nix"]
 
-    DesktopImports["workstation imports\natuin, bat, claude, eza,\nfd, gh, gnome, gpg, htop,\njq, kitty, neovim, nh, opencode,\nripgrep, stylix, vscode, yazi, zed"]
+    DesktopImports["workstation imports\natuin, bat, eza,\nfd, gh, gnome, gpg, htop,\njq, kitty, neovim, nh, opencode,\nripgrep, stylix, vscode, yazi, zed"]
     BaseImports["base imports\ndircolors, direnv, files, git,\nhelix, starship, tmux, zsh"]
-    DesktopPackages["workstation packages\nclaude-code, ax runtime tools,\nCLI tools, media tools"]
+    DesktopPackages["workstation packages\nentire, ax runtime tools,\nCLI tools, media tools"]
     GnomeUser["home/gnome.nix\nGNOME apps, dconf,\nXDG dirs, extensions"]
     Files["files/\ndotfiles, zsh functions,\ncompletions, app configs"]
     Editor["EDITOR = nvim"]
