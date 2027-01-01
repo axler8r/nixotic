@@ -45,6 +45,5 @@ remove the behaviour and its row together.
 ## Source of Truth
 
 This document is the source of truth for the doctrine. The deployed summaries in
-`files/claude/CLAUDE.md` and `files/codex/AGENTS.md`, and the one in
-`.github/copilot-instructions.md`, follow it; when they disagree, update the
-summaries.
+`files/claude/CLAUDE.md` and `files/codex/AGENTS.md` follow it; when they
+disagree, update the summaries.

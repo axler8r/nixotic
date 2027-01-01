@@ -29,7 +29,6 @@
     # AI coding assistants
     claude-code
     codex
-    github-copilot-cli
 
     # Captures agent sessions alongside git commits
     entire

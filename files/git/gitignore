@@ -14,7 +14,6 @@
 .vscode/
 
 # AI
-copilot-instructions.md
 .claude/settings.local.json
 .claude/todos.json
 
