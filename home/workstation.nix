@@ -6,7 +6,6 @@
     ./bat.nix
     ./claude.nix
     ./codex.nix
-    ./delta.nix
     ./eza.nix
     ./fd.nix
     ./gh.nix
