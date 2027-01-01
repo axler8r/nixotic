@@ -90,6 +90,12 @@ its own hooks in `.git/hooks`. Format with `make format` and check with
 `make lint`; both use the tool versions in `flake.lock`. See the
 [doctrine](doctrine.md) for why.
 
+This repository installs Entire's hooks, which link commits to OpenCode
+sessions; they are listed in the doctrine's
+[exception register](doctrine.md#exception-register). `.entire/settings.json`
+and `.opencode/plugin/entire.ts` are committed, but git does not clone hooks: a
+new clone still needs `entire enable`.
+
 `.git-blame-ignore-revs` lists formatting-only commits. Enable it locally with
 `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
